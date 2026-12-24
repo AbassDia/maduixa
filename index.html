@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Maduixa Gelateria · Sitges</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#c8102e;--red:#c8102e;--gold:#d8b36a;--paper:#fff;--ink:#241a1b;--mute:#776a69;--line:#e8ded2}
+*{box-sizing:border-box;font-family:Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);padding-bottom:110px}
+header{background:var(--wine);color:#fff;text-align:center;padding:26px 16px 20px;border-bottom:3px solid var(--gold);position:relative}
+h1,h2,h3{font-family:'Bodoni Moda',Didot,serif;font-weight:500;margin:0}
+h1{font-family:"Poiret One",sans-serif;font-size:2.4rem;letter-spacing:3px;text-transform:uppercase;color:#f3d9a0;user-select:none;-webkit-user-select:none}
+header p{margin:4px 0 0;color:#e6cf9f;font-size:.9rem}
+select{position:absolute;right:10px;top:8px;background:transparent;color:#fff;border:1px solid var(--gold);border-radius:20px;padding:4px 8px}
+select option{color:#000}
+main{max-width:620px;margin:auto;padding:0 16px}
+h2{font-size:1.35rem;margin:28px 0 12px;color:var(--wine)}
+button{cursor:pointer;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.opt{border:1px solid var(--line);background:#fff;border-radius:30px;padding:10px 14px;font-weight:600}
+.on{background:var(--wine)!important;color:#fff!important;border-color:var(--wine)!important}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.row.two{grid-template-columns:1fr 1fr}
+.opt{border-radius:14px}.opt small{display:block;font-weight:400;opacity:.8}
+.note{font-size:.85rem;color:var(--mute);line-height:1.5}
+.alert{background:#fff4dc;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;color:#634708}
+input[type=search]{width:100%;padding:12px 16px;border-radius:30px;border:1px solid var(--line);font-size:1rem;margin-bottom:6px}
+.fl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset -4px -5px 8px #0003}
+.fl b{flex:1;font-family:'Bodoni Moda',serif;font-size:1.08rem;font-weight:500}
+.tag{font-size:.75rem;font-weight:700;border-radius:20px;padding:4px 10px}
+.safe{background:#e5f3e8;color:#17602f}.warn{background:#fff0cf;color:#805300}.danger{background:#fbe1e4;color:var(--red)}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--gold);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:center}
+footer strong{font-family:'Bodoni Moda',serif;font-size:1.4rem}
+.cta{background:var(--red);color:#fff;border:0;border-radius:30px;padding:14px 22px;font-weight:700;font-size:1rem;flex:1;max-width:360px}
+.cta:disabled{background:#bbaeac}
+dialog{border:0;border-radius:22px;width:min(440px,93vw);padding:22px;max-height:88vh}
+dialog::backdrop{background:#4a0612cc}
+dialog .cta{width:100%;margin-top:14px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:center}
+#view{position:sticky;top:0;z-index:2;background:#fff5f6;border:1px solid #f3c9cf;border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;min-height:40px;margin-bottom:-8px;position:relative;z-index:1}
+.ball{width:62px;height:44px;border-radius:50%;margin-top:-12px;box-shadow:inset -6px -7px 10px #0003,0 2px 4px #0002}
+.ball.empty{background:#fff;box-shadow:none;border:2px dashed var(--red)}
+.ball.pop{animation:pop .45s cubic-bezier(.2,2,.4,1)}
+@keyframes pop{from{transform:translateY(-30px) scale(.4)}}
+.cone{width:58px;height:68px;background:repeating-linear-gradient(45deg,#d99a45 0 7px,#b97a2c 7px 9px);clip-path:polygon(0 0,100% 0,50% 100%)}
+.cup{width:86px;height:52px;background:var(--red);border-radius:4px 4px 26px 26px;border-top:6px solid #fff;outline:1px solid #f3c9cf;color:#fff;font:14px "Poiret One";text-align:center;line-height:44px}
+.row input,.line select,.line input[type=text]{padding:6px;border-radius:8px;border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.ball.pop{animation:none}}
+body{background:#fdf1f2}
+header{border:0;border-radius:0 0 32px 32px;background:radial-gradient(circle at 50% 0,#e8233f,#a80c24);padding:34px 16px 22px}
+header:before{content:"🍓";font-size:2.2rem;display:block}
+h2{text-align:center;color:#a80c24}
+.chips,.row,.opt{text-align:center}.chips{justify-content:center}
+.chip,.opt{box-shadow:0 3px 10px #a80c2412;border-color:#f6d5da}
+#view{background:#fff;box-shadow:0 8px 24px #a80c2422;border:0;margin-top:14px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px}
+.picks button{background:var(--red);color:#fff;border:0;border-radius:20px;padding:7px 12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.card{position:relative;background:#fff;border:2px solid #fff;border-radius:22px;box-shadow:0 4px 14px #a80c2414}
+.card.sel{border-color:var(--red)}
+.pick{width:100%;height:100%;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px}
+.pick .dot{width:64px;height:64px}
+.pick em{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;border-radius:50%;width:26px;line-height:26px;font-style:normal;font-weight:700}
+.info{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:1px solid #f6d5da;background:#fff;font:italic 700 15px Georgia}
+.wide{width:100%;margin-top:8px}
+.pin{width:100%;font-size:1.6rem;text-align:center;padding:10px;margin-top:12px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#241a1b;color:#fff;padding:10px 18px;border-radius:30px;opacity:0;pointer-events:none}
+#toast.show{opacity:1}
+*{font-family:Nunito,system-ui,sans-serif}
+body{font-size:18px}
+h2,h3,.pick b,.cup,footer strong{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+h1{font-family:"Poiret One",sans-serif}
+h2{font-size:1.55rem}.pick b{font-size:1.2rem;line-height:1.2}.chip,.opt,.cta{font-size:1.05rem}.note{font-size:.95rem}
+.pick .dot,.ball:not(.empty){position:relative;background-image:radial-gradient(ellipse at 32% 24%,#fffc 0 7%,#fff0 24%),radial-gradient(circle at 62% 45%,#0000001f 0 3px,#0000 4px),radial-gradient(circle at 30% 65%,#ffffff70 0 3px,#0000 4px),radial-gradient(circle at 72% 72%,#00000018 0 2px,#0000 3px)!important}
+.pick .dot{width:78px;height:64px;border-radius:50% 50% 36% 36%;box-shadow:inset -8px -8px 14px #0002,0 3px 6px #0002;margin-bottom:8px}
+.pick .dot:before{content:"";position:absolute;left:-4px;right:-4px;bottom:-5px;height:17px;border-radius:12px;background:inherit;background-color:inherit;box-shadow:inset 0 -5px 6px #0002;z-index:1}
+.ball{width:76px;height:54px}
+#welcome{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 0,#e8233f,#8f0a20);color:#fff;overflow:auto;padding:28px 18px;text-align:center}
+#welcome[hidden]{display:none}
+#welcome>div{max-width:420px;margin:auto}
+#welcome .logo{font-family:"Poiret One";font-size:2.5rem;color:#f3d9a0;letter-spacing:3px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.langs button{background:#fff;color:var(--ink);border:0;border-radius:20px;padding:16px 6px;font-weight:800;font-size:1.1rem}
+.langs span{display:block;font-size:2.4rem;line-height:1.2}
+.langs .cat{width:44px;height:30px;margin:8px auto;border-radius:4px;background:repeating-linear-gradient(#fcdd09 0 3.33px,#da121a 3.33px 6.66px)}
+.step{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;margin-top:10px}
+.step i{font-style:normal;font-size:1.7rem;width:54px;text-align:center;flex:none}
+#welcome .cta{width:100%;margin-top:18px;background:#fff;color:var(--red);font-size:1.25rem}
+#help{position:absolute;left:10px;top:8px;background:#fff;color:var(--red);border:0;border-radius:50%;width:34px;height:34px;font-weight:800;font-size:1.1rem}
+footer{z-index:5}#view{z-index:4;padding:6px}#view .ball{width:58px;height:36px;margin-top:-11px}#view .cone{width:46px;height:46px}#view .cup{width:74px;height:36px;line-height:28px}#view .picks{margin:4px}#view .picks button{font-size:.85rem;padding:4px 10px}#view small{font-size:.8rem;text-align:center}
+</style></head><body>
+<div id="welcome"></div>
+<header><button id="help" aria-label="?">?</button><select id="lang" aria-label="Language"></select><h1 id="logo">La Maduixa</h1><p>Gelateria artesanal · Sitges</p></header>
+<main>
+<h2 id="h1"></h2><div class="chips" id="al"></div>
+<h2 id="h2"></h2><div class="row two" id="fmt"></div><div class="row" id="size"></div><p class="note alert" id="cone" hidden></p>
+<div id="view" aria-live="polite"></div>
+<h2 id="h3"></h2><input type="search" id="q"><div id="list"></div>
+<p class="note" id="legal"></p>
+</main>
+<footer><strong id="total"></strong><button class="cta" id="go"></button></footer>
+<div id="toast" role="status"></div><dialog id="d"></dialog>
+<script>
+const LANGS={
+es:['Español','Tus alergias','Formato y tamaño','Elige tus sabores','Buscar un sabor','Cucurucho','Tarrina','Pequeño','Mediano','Grande','bola(s)','Mostrar al vendedor','Sin tus alérgenos','Trazas','Contiene','Añadir','Quitar','Cerrar','Contiene','Puede contener trazas de','Sin alérgenos declarados','Información orientativa. En caso de alergia, confírmalo siempre con el personal.','El cucurucho no figura en la tabla de alérgenos: consulta al personal o elige tarrina.','Por confirmar','Leche,Huevo,Gluten,Frutos de cáscara,Soja,Maíz,Sulfitos,Colorantes azoicos,Sésamo,Cacahuete,Mostaza'],
+ca:['Català','Les teves al·lèrgies','Format i mida','Tria els teus gustos','Cercar un gust','Cucurutxo','Tarrina','Petit','Mitjà','Gran','bola(es)','Mostrar al venedor','Sense els teus al·lèrgens','Traces','Conté','Afegir','Treure','Tancar','Conté','Pot contenir traces de','Sense al·lèrgens declarats','Informació orientativa. En cas d’al·lèrgia, confirma-ho sempre amb el personal.','El cucurutxo no surt a la taula d’al·lèrgens: pregunta al personal o tria tarrina.','Per confirmar','Llet,Ou,Gluten,Fruits de closca,Soja,Blat de moro,Sulfits,Colorants azoics,Sèsam,Cacauet,Mostassa'],
+fr:['Français','Vos allergies','Format et taille','Choisissez vos parfums','Rechercher un parfum','Cornet','Pot','Petit','Moyen','Grand','boule(s)','Montrer au vendeur','Sans vos allergènes','Traces','Contient','Ajouter','Retirer','Fermer','Contient','Peut contenir des traces de','Aucun allergène déclaré','Information indicative. En cas d’allergie, confirmez toujours avec le personnel.','Le cornet ne figure pas dans le tableau des allergènes : demandez au personnel ou prenez un pot.','À confirmer','Lait,Œuf,Gluten,Fruits à coque,Soja,Maïs,Sulfites,Colorants azoïques,Sésame,Arachide,Moutarde'],
+en:['English','Your allergies','Format and size','Choose your flavours','Search a flavour','Cone','Cup','Small','Medium','Large','scoop(s)','Show to staff','Free of your allergens','Traces','Contains','Add','Remove','Close','Contains','May contain traces of','No declared allergens','For guidance only. If you have an allergy, always confirm with our staff.','The cone is not listed in the allergen chart: ask staff or choose a cup.','To be confirmed','Milk,Egg,Gluten,Tree nuts,Soy,Corn,Sulphites,Azo colourings,Sesame,Peanut,Mustard'],
+it:['Italiano','Le tue allergie','Formato e misura','Scegli i tuoi gusti','Cerca un gusto','Cono','Coppetta','Piccolo','Medio','Grande','pallina/e','Mostra al venditore','Senza i tuoi allergeni','Tracce','Contiene','Aggiungi','Togli','Chiudi','Contiene','Può contenere tracce di','Nessun allergene dichiarato','Informazione indicativa. In caso di allergia, conferma sempre con il personale.','Il cono non è nella tabella allergeni: chiedi al personale o scegli la coppetta.','Da confermare','Latte,Uova,Glutine,Frutta a guscio,Soia,Mais,Solfiti,Coloranti azoici,Sesamo,Arachidi,Senape'],
+de:['Deutsch','Ihre Allergien','Form und Größe','Wählen Sie Ihre Sorten','Sorte suchen','Waffel','Becher','Klein','Mittel','Groß','Kugel(n)','Dem Personal zeigen','Ohne Ihre Allergene','Spuren','Enthält','Hinzufügen','Entfernen','Schließen','Enthält','Kann Spuren enthalten von','Keine deklarierten Allergene','Angaben ohne Gewähr. Bei Allergien bitte immer beim Personal nachfragen.','Die Waffel steht nicht in der Allergentabelle: fragen Sie nach oder nehmen Sie einen Becher.','Zu bestätigen','Milch,Ei,Gluten,Schalenfrüchte,Soja,Mais,Sulfite,Azofarbstoffe,Sesam,Erdnuss,Senf']};
+// nom|couleur|allergènes (s=oui t=traces n=non ?=à confirmer)|fruits à coque
+let F=`Base blanca|f3ead6|sttttnnnnnn
+Stracciatella|e9dcc0|sttttnnnntn
+Cremino pistacho con crumble|b9c77e|sttstnnnntn|pistacho
+Amarena|c9566a|sttttnnnnnn
+Oreo|8d8589|sttstnnnnnn|avellana
+Vainilla|f4dfa0|sttttnnnnnn
+Crema catalana|eec052|sstttnnsnnn
+Leche merengada|f6efe0|sttttnnnnnn
+After eight|a9d3a4|sttttnnnnnn
+Dulce de leche|c4854a|sttttntnnnn
+Kinder bueno|d9b48a|sssssnnnnnn|avellana
+Turrón|d8bd8e|sststnnntnn|avellana, almendra
+Chocolate negro|43241a|ttttsnnnnnn
+Chocolate con leche|80502f|sttttnnnnnn
+Dubai|8f9a55|stsstnnntnt|pistacho, avellana
+Café|a47350|sttttn?nnnn
+Tiramisú|e2c9a0|sttttntnntn
+Azul|79bce8|sttttnnnnnn
+Regaliz|352c38|sttttntnntn
+Coco|f7f4ec|sttttnnnnnn
+Lotus|c47c45|sttttnnnnnn
+Limón|f4da55|ttttsnnnnnn
+Mango|f2a42f|ttttsnnnnnn
+Fresa|de5f66|ttttsnnnnnn
+Queso quark con higos|e8dccb|sttttnnnnnn
+Rocher|6b3f27|sttstnnnnnn|avellana
+Cheesecake|f2e3c2|sttttnnnnnn
+Yoggi|f8f6f1|sttttnnnnnn
+Baileys|b99b7d|snnstnnnttn|almendra, avellana
+Pistacho|a4bd6c|sttssnnnntn|pistacho
+Avellana|a87a52|sttstntnntn`.split('\n').map(l=>{const[n,c,v,x]=l.split('|');return{n,c,v,x}});
+const LIM={es:['Elige qué bola cambiar','Pasar a','Toca una bola elegida para quitarla','Sabor cambiado'],
+ca:['Tria quina bola canviar','Passar a','Toca una bola triada per treure-la','Gust canviat'],
+fr:['Quelle boule voulez-vous remplacer ?','Passer à','Touchez un parfum choisi pour le retirer','Parfum changé'],
+en:['Which scoop do you want to replace?','Upgrade to','Tap a chosen flavour to remove it','Flavour changed'],
+it:['Quale pallina vuoi sostituire?','Passa a','Tocca un gusto scelto per toglierlo','Gusto cambiato'],
+de:['Welche Kugel ersetzen?','Wechseln zu','Gewählte Sorte antippen zum Entfernen','Sorte geändert']};
+let shown=0,L='fr',A=new Set(),cart=[],fmt=0,size=1,off=new Set(),P=[2.8,3.8,4.8],cupX=0,H=hash('2580');
+function hash(p){let h=5381;for(const c of 'maduixa'+p)h=(h*33+c.charCodeAt(0))>>>0;return h}
+const $=id=>document.getElementById(id),t=i=>LANGS[L][i],names=()=>t(24).split(','),eur=n=>n.toFixed(2).replace('.',',')+' €';
+const count=()=>cart.length,price=()=>P[size]+(fmt?cupX:0);
+function status(f){let r='safe';for(const i of A){if(f.v[i]==='s')return'danger';if(f.v[i]!=='n')r='warn'}return r}
+const label={safe:12,warn:13,danger:14};
+function btn(box,html,on,fn,cls){const b=document.createElement('button');b.className=cls+(on?' on':'');b.innerHTML=html;b.setAttribute('aria-pressed',on);b.onclick=fn;$(box).append(b)}
+function render(){
+ document.documentElement.lang=L;
+ ['h1','h2','h3'].forEach((id,i)=>$(id).textContent=t(i+1));
+ $('q').placeholder=t(4);$('legal').textContent=t(21);$('cone').textContent=t(22);$('cone').hidden=!(fmt===0&&A.size);
+ ['al','fmt','size','list'].forEach(id=>$(id).innerHTML='');
+ names().forEach((n,i)=>btn('al',n,A.has(i),()=>{A.has(i)?A.delete(i):A.add(i);render()},'chip'));
+ [5,6].forEach((k,i)=>btn('fmt',t(k),fmt===i,()=>{fmt=i;render()},'opt'));
+ [7,8,9].forEach((k,i)=>btn('size',`${t(k)}<small>${i+1} ${t(10)}</small><small>${eur(P[i]+(fmt?cupX:0))}</small>`,size===i,()=>{size=i;cart.length=Math.min(cart.length,i+1);render()},'opt'));
+ const k=cart.length;
+ $('view').innerHTML=`<div class="stack">${Array.from({length:size+1},(_,j)=>j<k?`<div class="ball${j===k-1&&k>shown?' pop':''}" style="background:#${F[cart[j]].c}"></div>`:'<div class="ball empty"></div>').join('')}</div>${fmt?'<div class="cup">Maduixa</div>':'<div class="cone"></div>'}
+ <div class="picks">${cart.map((i,j)=>`<button data-j="${j}">${F[i].n} ✕</button>`).join('')}</div><small>${k}/${size+1} ${t(10)}${k?' · '+LIM[L][2]:''}</small>`;shown=k;
+ $('view').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.j,1);render()});
+ $('h3').textContent=t(3)+' ('+F.filter(f=>!off.has(f.n)).length+')';
+ const q=$('q').value.toLowerCase();
+ F.forEach((f,i)=>{if(off.has(f.n)||!f.n.toLowerCase().includes(q))return;const s=status(f),n=cart.filter(x=>x===i).length,c=document.createElement('div');
+  c.className='card'+(n?' sel':'');
+  c.innerHTML=`<button class="pick"><span class="dot" style="background:#${f.c}"></span><b>${f.n}</b>${A.size?`<span class="tag ${s}">${{safe:'✅',warn:'⚠️',danger:'⛔'}[s]} ${t(label[s])}</span>`:''}${n?`<em>${n}</em>`:''}</button><button class="info" aria-label="info ${f.n}">i</button>`;
+  c.querySelector('.pick').onclick=()=>s==='safe'?choose(i):detail(i);
+  c.querySelector('.info').onclick=()=>detail(i);$('list').append(c)});
+ $('total').textContent=eur(price());
+ $('go').textContent=`${t(11)} (${k}/${size+1})`;$('go').disabled=!k;
+}
+const of=(f,c)=>names().map((n,i)=>f.v[i]===c?n+(i===3&&f.x?` (${f.x})`:''):'').filter(Boolean).join(', ');
+function open(html){$('d').innerHTML=html;if(!$('d').open)$('d').showModal()}
+function toast(m){$('toast').textContent=m;$('toast').className='show';setTimeout(()=>$('toast').className='',1600)}
+// la taille ne change jamais sans un choix explicite du client
+function choose(i){
+ if(cart.length<=size){cart.push(i);return render()}
+ if(size===0){cart=[i];render();return toast(LIM[L][3])}
+ const m=LIM[L];
+ open(`<h3>${m[0]}</h3>${cart.map((x,j)=>`<button class="chip wide" data-r="${j}">${F[x].n} → ${F[i].n}</button>`).join('')}
+ ${size<2?`<button class="chip wide" id="up">${m[1]} ${t(8+size)} · ${eur(P[size+1]+(fmt?cupX:0))}</button>`:''}<button class="cta" id="x">${t(17)}</button>`);
+ const done=()=>{$('d').close();render()};
+ $('d').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{cart[b.dataset.r]=i;done()});
+ if(size<2)$('up').onclick=()=>{size++;cart.push(i);done()};$('x').onclick=done;
+}
+function detail(i){const f=F[i],s=status(f),y=of(f,'s'),tr=of(f,'t'),u=of(f,'?');
+ open(`<h3>${f.n}</h3>${A.size?`<p><span class="tag ${s}">${t(label[s])}</span></p>`:''}
+ <p><b>${t(18)} :</b> ${y||t(20)}</p>${tr?`<p><b>${t(19)} :</b> ${tr}</p>`:''}${u?`<p class="alert">${t(23)} : ${u}</p>`:''}
+ <p class="note">${t(21)}</p><button class="cta" id="add">${t(15)}</button><button class="chip wide" id="x">${t(17)}</button>`);
+ $('add').onclick=()=>{$('d').close();choose(i)};$('x').onclick=()=>$('d').close();
+}
+$('go').onclick=()=>{const es=LANGS.es,al=es[24].split(',');
+ open(`<h3>Pedido</h3><p class="note">${t(11)}</p><div class="line"><b>${es[5+fmt]} · ${es[7+size]}</b><b>${eur(price())}</b></div>
+ ${cart.map(i=>`<div class="line"><span>● ${F[i].n}</span>${A.size?`<span class="tag ${status(F[i])}">${es[label[status(F[i])]]}</span>`:''}</div>`).join('')}
+ ${A.size?`<p class="alert"><b>ALERGIAS DEL CLIENTE: ${[...A].map(i=>al[i]).join(', ')}</b></p>`:''}<button class="cta" id="x">${t(17)}</button>`);
+ $('x').onclick=()=>$('d').close()};
+// Mode gérant : appui long (2 s) sur le nom
+function login(){open(`<h3>Code gérant</h3><input type="password" id="pin" inputmode="numeric" class="pin"><p class="note" id="err"></p><button class="cta" id="ok">Entrer</button><button class="chip wide" id="x">Fermer</button>`);
+ $('ok').onclick=()=>hash($('pin').value)===H?admin():$('err').textContent='Code incorrect';$('x').onclick=()=>$('d').close()}
+function admin(){open(`<h3>Gérant : parfums du jour</h3><p class="note">Cochez les parfums disponibles. Les clients ne voient les changements qu’après la mise en ligne de catalog.json.</p>
+ <button class="chip" id="new">+ Nouveau parfum</button>
+ ${F.map((f,i)=>`<div class="line"><label style="flex:1"><input type="checkbox" data-i="${i}" ${off.has(f.n)?'':'checked'}> ${f.n}</label><button class="chip" data-e="${i}">Modifier</button><button class="chip" data-del="${i}">Supprimer</button></div>`).join('')}
+ ${[7,8,9].map((k,i)=>`<label class="line">${LANGS.fr[k]} €<input type="number" step="0.1" id="p${i}" value="${P[i]}" style="width:90px"></label>`).join('')}
+ <label class="line">Nouveau code (4 à 8 chiffres)<input type="password" id="np" inputmode="numeric" style="width:110px"></label>
+ <button class="cta" id="dl">Télécharger catalog.json</button><button class="chip" id="x" style="width:100%;margin-top:8px">Fermer</button>`);
+ const keep=()=>{off=new Set([...$('d').querySelectorAll('[data-i]:not(:checked)')].map(e=>F[e.dataset.i].n));P=[0,1,2].map(i=>+$('p'+i).value||P[i]);if(/^\d{4,8}$/.test($('np').value))H=hash($('np').value)};
+ $('d').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmer ?';return}keep();off.delete(F[b.dataset.del].n);F.splice(+b.dataset.del,1);cart=[];render();admin()});
+ $('new').onclick=()=>{keep();edit(F.length)};
+ $('d').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{keep();edit(+b.dataset.e)});
+ $('x').onclick=()=>{keep();$('d').close();render()};
+ $('dl').onclick=()=>{keep();render();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({flavors:F,off:[...off],prices:P,h:H})],{type:'application/json'}));a.download='catalog.json';a.click()}}
+function edit(i){const f=F[i]||{n:'',c:'e8b0b8',v:'???????????'},al=LANGS.fr[24].split(',');
+ open(`<h3>${F[i]?'Modifier':'Nouveau parfum'}</h3><label class="line">Nom<input type="text" id="en" value="${f.n}"></label><label class="line">Couleur<input type="color" id="ec" value="#${f.c}"></label>
+ ${al.map((n,j)=>`<label class="line">${n}<select data-a="${j}">${[['?','À confirmer'],['n','Non'],['t','Traces'],['s','Oui']].map(([v,l])=>`<option value="${v}" ${f.v[j]===v?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}
+ <label class="line">Quels fruits à coque ?<input type="text" id="ex" value="${f.x||''}"></label><button class="cta" id="ok">Enregistrer</button><button class="chip" id="x" style="width:100%;margin-top:8px">Annuler</button>`);
+ const back=()=>admin();$('x').onclick=back;
+ $('ok').onclick=()=>{const clean=id=>$(id).value.replace(/[<>&"]/g,'').trim(),n=clean('en');if(!n||F.some((g,j)=>j!==i&&g.n===n)){$('en').focus();return}
+  if(off.delete(f.n))off.add(n);F[i]={n,c:$('ec').value.slice(1),v:[...$('d').querySelectorAll('[data-a]')].map(e=>e.value).join(''),x:clean('ex')};render();back()}}
+let hold;$('logo').onpointerdown=()=>hold=setTimeout(login,2000);
+$('logo').onpointerup=$('logo').onpointerleave=$('logo').onpointercancel=()=>clearTimeout(hold);
+$('logo').oncontextmenu=e=>e.preventDefault();
+for(const k in LANGS)$('lang').add(new Option(LANGS[k][0],k));
+const nav=(navigator.language||'').slice(0,2);L=LANGS[nav]?nav:'es';$('lang').value=L;
+$('lang').onchange=e=>{L=e.target.value;render()};$('q').oninput=render;
+render();
+fetch('catalog.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{F=d.flavors||F;cart=[];H=d.h||H;off=new Set(d.off);P=d.prices||P;render()}).catch(()=>{});
+// accueil : langue, puis guide illustré
+const G={es:['¿Cómo funciona?','Toca tus alergias, si tienes','Elige cucurucho o tarrina y el tamaño','Toca el sabor que te apetece','Ver qué contiene','Quitar un sabor elegido','Puedes comerlo','Cuidado: trazas','No lo tomes: contiene tu alérgeno','Enseña la pantalla al vendedor','Empezar'],
+ca:['Com funciona?','Toca les teves al·lèrgies, si en tens','Tria cucurutxo o tarrina i la mida','Toca el gust que et vingui de gust','Veure què conté','Treure un gust triat','El pots menjar','Compte: traces','No l’agafis: conté el teu al·lergen','Ensenya la pantalla al venedor','Començar'],
+fr:['Comment ça marche ?','Touchez vos allergies, si vous en avez','Choisissez cornet ou pot, puis la taille','Touchez le parfum qui vous fait envie','Voir ce qu’il contient','Retirer un parfum choisi','Vous pouvez le manger','Attention : traces','Ne le prenez pas : il contient votre allergène','Montrez l’écran au vendeur','Commencer'],
+en:['How does it work?','Tap your allergies, if you have any','Choose cone or cup, then the size','Tap the flavour you fancy','See what is inside','Remove a chosen flavour','You can eat it','Careful: traces','Do not take it: contains your allergen','Show the screen to our staff','Start'],
+it:['Come funziona?','Tocca le tue allergie, se ne hai','Scegli cono o coppetta e il formato','Tocca il gusto che preferisci','Vedi cosa contiene','Togli un gusto scelto','Puoi mangiarlo','Attenzione: tracce','Non prenderlo: contiene il tuo allergene','Mostra lo schermo al venditore','Inizia'],
+de:['So geht’s','Tippen Sie auf Ihre Allergien, falls vorhanden','Waffel oder Becher und Größe wählen','Tippen Sie auf Ihre Lieblingssorte','Inhaltsstoffe ansehen','Gewählte Sorte entfernen','Sie können sie essen','Achtung: Spuren','Nicht nehmen: enthält Ihr Allergen','Zeigen Sie den Bildschirm dem Personal','Los geht’s']};
+const FLAG={es:'🇪🇸',fr:'🇫🇷',en:'🇬🇧',it:'🇮🇹',de:'🇩🇪'};
+function welcome(){const w=$('welcome');w.hidden=false;w.scrollTop=0;document.body.style.overflow='hidden';
+ w.innerHTML=`<div><div class="logo">LA MADUIXA</div><p>🍓 Sitges</p><p>Elige tu idioma · Choose your language</p><div class="langs">${Object.keys(LANGS).map(k=>`<button data-l="${k}">${FLAG[k]?`<span>${FLAG[k]}</span>`:'<div class="cat"></div>'}${LANGS[k][0]}</button>`).join('')}</div></div>`;
+ w.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;$('lang').value=L;render();guide()})}
+function guide(){const w=$('welcome'),g=G[L],icons=['🌾','🍦','👆','ⓘ','✕','✅','⚠️','⛔','📱'];w.hidden=false;w.scrollTop=0;document.body.style.overflow='hidden';
+ w.innerHTML=`<div><h3 style="font-size:1.8rem">${g[0]}</h3>${icons.map((c,i)=>`<div class="step"><i>${c}</i><span>${g[i+1]}</span></div>`).join('')}<button class="cta" id="start">${g[10]} 🍨</button></div>`;
+ $('start').onclick=()=>{w.hidden=true;document.body.style.overflow='';scrollTo(0,0)}}
+$('help').onclick=guide;welcome();
+</script></body></html>
